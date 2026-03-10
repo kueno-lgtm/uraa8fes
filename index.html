@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>裏8 PARTY | Invite-Only Night Event for Ad Industry</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* =========================================
+           Variables & Base Styles
+           ========================================= */
+        :root {
+            --bg-color: #050505;
+            --text-main: #eaeaea;
+            --text-muted: #999999;
+            --accent-gold: #c5a059;
+            --accent-gold-hover: #e0b96e;
+            --surface-color: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --font-en: 'Inter', sans-serif;
+            --font-title: 'Cinzel', serif;
+            --font-jp: 'Noto Sans JP', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-en);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 英語と日本語のフォント切り替え用ユーティリティ */
+        .jp-text {
+            font-family: var(--font-jp);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =========================================
+           Layout & Components
+           ========================================= */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-en);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 14px;
+            font-family: var(--font-jp);
+            font-weight: 500;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: #000;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            border-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 32px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(197, 160, 89, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* =========================================
+           Sections
+           ========================================= */
+        /* Hero */
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 120px;
+            padding-bottom: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 背景画像（ダミーとしてUnsplashを利用。後で差し替え可能） */
+            background-image: linear-gradient(to bottom, rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 1)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: grayscale(30%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUP 1s ease-out forwards;
+        }
+
+        .hero-subcopy {
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+            margin-bottom: 32px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 48px;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* About */
+        .about-text {
+            font-size: 20px;
+            line-height: 2;
+            font-weight: 300;
+            color: var(--text-main);
+            max-width: 800px;
+        }
+
+        @media (max-width: 768px) {
+            .about-text {
+                font-size: 16px;
+            }
+        }
+
+        /* For Who */
+        .for-who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .for-who-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .for-who-icon {
+            color: var(--accent-gold);
+            font-size: 20px;
+            margin-top: 4px;
+        }
+
+        .for-who-text {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Vibes (Event Image) */
+        .vibes-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-img-wrapper {
+            position: relative;
+            padding-top: 120%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .gallery-img-wrapper:nth-child(2) {
+            transform: translateY(30px);
+        }
+
+        .gallery-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1);
+            transition: filter 0.5s ease, transform 0.8s ease;
+        }
+
+        .gallery-img-wrapper:hover .gallery-img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .image-gallery {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .gallery-img-wrapper:nth-child(2) {
+                transform: translateY(0);
+            }
+
+            .gallery-img-wrapper {
+                padding-top: 70%;
+            }
+        }
+
+        .vibe-badge {
+            font-family: var(--font-en);
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 12px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+            color: #ccc;
+        }
+
+        /* Overview */
+        .overview-list {
+            list-style: none;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .overview-item {
+            display: flex;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border-color);
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (min-width: 600px) {
+            .overview-item {
+                flex-direction: row;
+                align-items: baseline;
+            }
+        }
+
+        .overview-label {
+            font-family: var(--font-en);
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        .overview-value {
+            font-size: 18px;
+            font-weight: 300;
+        }
+
+        /* Contact / Entry */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 16px;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23999' viewBox='0 0 16 16'%3E%3Cpath d='M8 11.5l-5-5h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 24px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .footer-info {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Animations */
+        @keyframes fadeInUP {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-subcopy jp-text">インターネット広告業界に関わる人のための、招待制ナイトパーティー。</span>
+                <h1 class="hero-title">裏8 PARTY</h1>
+                <p class="hero-desc jp-text">
+                    表では会えない人と、裏でつながる夜。<br>
+                    アド、メディア、マーケ、クリエイティブ。<br>
+                    少人数・招待制で立ち上げる、東京のナイトイベント。
+                </p>
+                <div class="hero-actions">
+                    <a href="#entry" class="btn btn-primary" onclick="setInterest('参加希望')">参加に興味がある</a>
+                    <a href="#entry" class="btn btn-outline" onclick="setInterest('出演協力')">出演・協力に興味がある</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">About</h2>
+            <p class="about-text jp-text">
+                裏8 PARTYは、インターネット広告業界に関わる人たちが、肩書きを少し外して交わるためのナイトパーティーです。<br><br>
+                ただの飲み会でも、堅い交流会でもなく、音楽と空気感のある場で、新しいつながりや企画のきっかけをつくることを目指しています。
+            </p>
+        </div>
+    </section>
+
+    <!-- For Who Section -->
+    <section id="forwho" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">For Who</h2>
+            <div class="for-who-grid">
+                <!-- Card 1 -->
+                <div class="glass-card for-who-item">
+                    <div class="for-who-icon">✦</div>
+                    <div class="for-who-text jp-text">アド運用 / アドメディアに関わる方</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card for-who-item">
+                    <div class="for-who-icon">✦</div>
+                    <div class="for-who-text jp-text">少人数で事業を動かしている方</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card for-who-item">
+                    <div class="for-who-icon">✦</div>
+                    <div class="for-who-text jp-text">新しい人脈や企画の種を探している方</div>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card for-who-item">
+                    <div class="for-who-icon">✦</div>
+                    <div class="for-who-text jp-text">夜のカルチャーやDJに抵抗がない方</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vibes Section -->
+    <section id="vibes" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Vibes</h2>
+            <div class="vibes-container">
+                <span class="vibe-badge">Invite Only</span>
+                <span class="vibe-badge">Small but Dense</span>
+                <span class="vibe-badge">DJ / Music</span>
+                <span class="vibe-badge">Drinks</span>
+                <span class="vibe-badge">Networking</span>
+                <span class="vibe-badge">Tokyo Night</span>
+            </div>
+            <div class="image-gallery">
+                <div class="gallery-img-wrapper fade-in-section">
+                    <img src="https://images.unsplash.com/photo-1516997186107-16067db80b56?q=80&w=800&auto=format&fit=crop"
+                        alt="Party Vibe" class="gallery-img">
+                </div>
+                <div class="gallery-img-wrapper fade-in-section" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=800&auto=format&fit=crop"
+                        alt="Networking" class="gallery-img">
+                </div>
+                <div class="gallery-img-wrapper fade-in-section" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?q=80&w=800&auto=format&fit=crop"
+                        alt="DJ and Music" class="gallery-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Overview</h2>
+            <ul class="overview-list">
+                <li class="overview-item">
+                    <div class="overview-label">Date</div>
+                    <div class="overview-value jp-text">Coming Soon</div>
+                </li>
+                <li class="overview-item">
+                    <div class="overview-label">Area</div>
+                    <div class="overview-value jp-text">Tokyo (TBD)</div>
+                </li>
+                <li class="overview-item">
+                    <div class="overview-label">Capacity</div>
+                    <div class="overview-value jp-text">30–50 Guests</div>
+                </li>
+                <li class="overview-item">
+                    <div class="overview-label">Style</div>
+                    <div class="overview-value jp-text">Invite Only</div>
+                </li>
+                <li class="overview-item">
+                    <div class="overview-label">Format</div>
+                    <div class="overview-value jp-text">Night Party / Networking / DJ</div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Entry / Contact Section -->
+    <section id="entry" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Entry / Contact</h2>
+            <div class="glass-card" style="max-width: 600px;">
+                <form onsubmit="event.preventDefault(); alert('※モックのため送信はされません');">
+                    <div class="form-group">
+                        <label class="form-label jp-text" for="name">名前 (Name)</label>
+                        <input type="text" id="name" class="form-control" placeholder="山田 太郎" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label jp-text" for="company">所属 / 活動内容</label>
+                        <input type="text" id="company" class="form-control" placeholder="株式会社〇〇 / 個人事業主" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label jp-text" for="email">メールアドレス</label>
+                        <input type="email" id="email" class="form-control" placeholder="mail@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label jp-text" for="interest">興味の種類</label>
+                        <select id="interest" class="form-control jp-text">
+                            <option value="参加希望">参加希望</option>
+                            <option value="出演協力">出演協力</option>
+                            <option value="会場相談">会場相談</option>
+                            <option value="企画相談">企画相談</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label jp-text" for="message">一言メッセージ (任意)</label>
+                        <textarea id="message" class="form-control jp-text"
+                            placeholder="期待していることや、普段の活動などご自由にどうぞ"></textarea>
+                    </div>
+                    <div style="margin-top: 32px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">送信する</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">裏8 PARTY</div>
+            <div class="footer-info">
+                Unofficial • Invite Only • Tokyo
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // ボタンからフォームのセレクトボックスを自動選択する機能
+        function setInterest(val) {
+            const select = document.getElementById('interest');
+            if (select) {
+                select.value = val;
+            }
+        }
+
+        // スクロール時のフェードインアニメーション
+        document.addEventListener("DOMContentLoaded", function () {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // スムーススクロール
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
